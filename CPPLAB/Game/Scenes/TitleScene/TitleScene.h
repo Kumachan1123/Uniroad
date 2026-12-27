@@ -13,6 +13,7 @@ namespace mylib
 }
 class TPCamera;
 class ImageBase;
+class ButtonBase;
 // ゲームづくりのリハビリ用シーンクラス
 class TitleScene : public IScene
 {
@@ -65,6 +66,7 @@ private:
 	float m_time;
 	// ボタン
 	std::unique_ptr<ImageBase> m_pImage;
+	std::unique_ptr<ButtonBase> m_pButton;
 
 };
 #endif // !TITLE_SCENE_H

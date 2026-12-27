@@ -26,6 +26,7 @@
 #include <Game\Player2D\Player2D.h>
 #include <KumachiLib\CreateShader\CreateShader.h>
 #include <KumachiLib\Image\ImageBase.h>
+#include <KumachiLib\Button\ButtonBase.h>
 #include "Game/Screen/Screen.h"
 namespace
 {
@@ -49,11 +50,13 @@ void TitleScene::Initialize()
 	CreateCamera();
 	// 画像を作成する
 	m_pImage = std::make_unique<ImageBase>();
+	m_pButton = std::make_unique<ButtonBase>();
 	// 画像を初期化する
 	// ビュー・射影行列の幅と高さを渡す
 	// デバイスリソースを取得
 	const auto deviceResources = MyResources::Get().GetDeviceResources();
 	m_pImage->Initialize(deviceResources->GetOutputSize().right, deviceResources->GetOutputSize().bottom);
+	m_pButton->Initialize(deviceResources->GetOutputSize().right, deviceResources->GetOutputSize().bottom);
 }
 
 void TitleScene::Update(float elapsedTime)
@@ -63,11 +66,13 @@ void TitleScene::Update(float elapsedTime)
 	// ビュー行列を取得
 	m_view = m_debugCamera->GetViewMatrix();
 	m_pImage->Update(elapsedTime);
+	m_pButton->Update(elapsedTime);
 }
 
 void TitleScene::Render()
 {
 	m_pImage->Render();
+	m_pButton->Render();
 }
 
 void TitleScene::Finalize()

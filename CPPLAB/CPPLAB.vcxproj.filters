@@ -89,6 +89,7 @@
     <ClInclude Include="Game\GameObject\IGameObject.h" />
     <ClInclude Include="Game\Scenes\TitleScene\TitleScene.h" />
     <ClInclude Include="KumachiLib\Image\ImageBase.h" />
+    <ClInclude Include="KumachiLib\Button\ButtonBase.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
@@ -137,6 +138,7 @@
     <ClCompile Include="Game\MyResources\MyResources.cpp" />
     <ClCompile Include="Game\Scenes\TitleScene\TitleScene.cpp" />
     <ClCompile Include="KumachiLib\Image\ImageBase.cpp" />
+    <ClCompile Include="KumachiLib\Button\ButtonBase.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />

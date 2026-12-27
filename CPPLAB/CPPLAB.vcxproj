@@ -230,6 +230,7 @@
     <ClInclude Include="Game\Scenes\RehabiliScene\RehabiliScene.h" />
     <ClInclude Include="Game\Scenes\TitleScene\TitleScene.h" />
     <ClInclude Include="KumachiLib\BillboardSprite\BillboardSprite.h" />
+    <ClInclude Include="KumachiLib\Button\ButtonBase.h" />
     <ClInclude Include="KumachiLib\Image\ImageBase.h" />
     <ClInclude Include="KumachiLib\Material\Material.h" />
     <ClInclude Include="KumachiLib\OutLine\OutLine.h" />
@@ -301,6 +302,7 @@
     <ClCompile Include="KumachiLib\BillboardSprite\BillboardSprite.cpp" />
     <ClCompile Include="KumachiLib\Bloom\Bloom.cpp" />
     <ClCompile Include="KumachiLib\Button\Button.cpp" />
+    <ClCompile Include="KumachiLib\Button\ButtonBase.cpp" />
     <ClCompile Include="KumachiLib\Image\ImageBase.cpp" />
     <ClCompile Include="KumachiLib\FileCounter\FileCounter.cpp" />
     <ClCompile Include="KumachiLib\AudioManager\AudioManager.cpp" />
@@ -677,4 +679,9 @@
     <Error Condition="!Exists('packages\Microsoft.XAudio2.Redist.1.2.11\build\native\Microsoft.XAudio2.Redist.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.XAudio2.Redist.1.2.11\build\native\Microsoft.XAudio2.Redist.targets'))" />
     <Error Condition="!Exists('packages\directxtk_desktop_2019.2025.10.28.2\build\native\directxtk_desktop_2019.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\directxtk_desktop_2019.2025.10.28.2\build\native\directxtk_desktop_2019.targets'))" />
   </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties Resources_4Jsons_4Textures_1json__JsonSchema="https://acp-protocol.dev/schemas/v1/attempts.schema.json" />
+    </VisualStudio>
+  </ProjectExtensions>
 </Project>

@@ -87,7 +87,10 @@ bool Button::Hit(const DirectX::SimpleMath::Vector2& mousePosition, const Rect& 
 	// 右下
 	Vector2 rightBottom = Vector2(right * rect.right, bottom * rect.bottom);
 	// マウスの座標が画像の範囲内にあるならtrueを返す
-	if (leftTop.x <= mousePosition.x && mousePosition.x <= rightBottom.x && leftTop.y <= mousePosition.y && mousePosition.y <= rightBottom.y)return true;
+	if (leftTop.x <= mousePosition.x && mousePosition.x <= rightBottom.x && leftTop.y <= mousePosition.y && mousePosition.y <= rightBottom.y)
+	{
+		return true;
+	}
 	// 当たり判定なしならfalseを返す
 	return false;
 }
