@@ -12,7 +12,7 @@ namespace mylib
 	class DebugCamera;
 }
 class TPCamera;
-
+class ImageBase;
 // ゲームづくりのリハビリ用シーンクラス
 class TitleScene : public IScene
 {
@@ -63,6 +63,8 @@ private:
 	DirectX::SimpleMath::Matrix m_view;
 	// 経過時間
 	float m_time;
+	// ボタン
+	std::unique_ptr<ImageBase> m_pImage;
 
 };
 #endif // !TITLE_SCENE_H

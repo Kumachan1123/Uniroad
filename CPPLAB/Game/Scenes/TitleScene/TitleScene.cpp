@@ -25,13 +25,18 @@
 #include <KumachiLib\BillboardSprite\BillboardSprite.h>
 #include <Game\Player2D\Player2D.h>
 #include <KumachiLib\CreateShader\CreateShader.h>
+#include <KumachiLib\Image\ImageBase.h>
+#include "Game/Screen/Screen.h"
+namespace
+{
+}
 TitleScene::TitleScene(IScene::SceneID sceneID)
 	: m_pTPCamera(nullptr) // 三人称カメラへのポインタ
 	, m_debugCamera(nullptr) // デバッグカメラへのポインタ
 	, m_projection() // 射影行列
 	, m_view() // ビュー行列
 	, m_isChangeScene(false) // シーン変更フラグ
-	, m_nextSceneID(sceneID) // 次のシーンID
+	, m_nextSceneID(IScene::SceneID::None) // 次のシーンID
 	, m_time(0.0f) // 経過時間
 {}
 
@@ -42,13 +47,28 @@ void TitleScene::Initialize()
 {
 	// カメラを生成して、ビュー・射影の準備を完了させる。
 	CreateCamera();
+	// 画像を作成する
+	m_pImage = std::make_unique<ImageBase>();
+	// 画像を初期化する
+	// ビュー・射影行列の幅と高さを渡す
+	// デバイスリソースを取得
+	const auto deviceResources = MyResources::Get().GetDeviceResources();
+	m_pImage->Initialize(deviceResources->GetOutputSize().right, deviceResources->GetOutputSize().bottom);
 }
 
 void TitleScene::Update(float elapsedTime)
-{}
+{
+	// デバッグカメラを更新する
+	m_debugCamera->Update(MyResources::Get().GetInputManager());
+	// ビュー行列を取得
+	m_view = m_debugCamera->GetViewMatrix();
+	m_pImage->Update(elapsedTime);
+}
 
 void TitleScene::Render()
-{}
+{
+	m_pImage->Render();
+}
 
 void TitleScene::Finalize()
 {}

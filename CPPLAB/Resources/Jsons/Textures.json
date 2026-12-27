@@ -2,5 +2,7 @@
   "Medal": "Resources/Textures/Medal.png",
   "Player": "Resources/Textures/Player.png",
   "Grass": "Resources/Textures/Grass.png",
-  "OverWorld": "Resources/Textures/OverWorld.png"
+  "OverWorld": "Resources/Textures/OverWorld.png",
+  "Onigiri": "Resources/Textures/Onigiri.png",
+  "Yaju": "Resources/Textures/Yaju.png"
 }

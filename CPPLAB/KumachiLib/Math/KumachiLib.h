@@ -10,6 +10,10 @@
 #include <algorithm>
 #include <random>
 #include <type_traits> 
+#include <d3d11.h>
+#include <wrl/client.h>
+
+#include <optional>
 // DirectX
 #include <SimpleMath.h>
 // 自作ヘッダーファイル
@@ -247,5 +251,48 @@ namespace KumachiLib
 			width = rect.right - rect.left;
 			height = rect.bottom - rect.top;
 		}
+	}
+	/*
+	*	@brief   シェーダーリソースビューからテクスチャのサイズを取得する
+	*	@details シェーダーリソースビューからテクスチャのサイズを取得する関数
+	*	@param   srv シェーダーリソースビュー
+	*	@return  テクスチャのサイズ（幅, 高さ）をペアで返す。取得できない場合はstd::nulloptを返す。
+	*/
+	inline std::optional<std::pair<UINT, UINT>> GetTextureSize(ID3D11ShaderResourceView* srv)
+	{
+			// SRVが無効なら取得できない。
+		if (srv == nullptr)
+		{
+			return std::nullopt;
+		}
+
+		// 元のテクスチャリソースを取得する。
+		Microsoft::WRL::ComPtr<ID3D11Resource> resource;
+		srv->GetResource(resource.GetAddressOf());
+
+		// リソースが取得できなければ終了する。
+		if (!resource)
+		{
+			return std::nullopt;
+		}
+
+		// 2Dテクスチャとして取得する。
+		Microsoft::WRL::ComPtr<ID3D11Texture2D> texture;
+
+		// QueryInterfaceで型を確認する。
+		HRESULT hr = resource.As(&texture);
+
+		// 2Dテクスチャでなければ終了する。
+		if (FAILED(hr))
+		{
+			return std::nullopt;
+		}
+
+		// テクスチャの情報を取得する。
+		D3D11_TEXTURE2D_DESC desc{};
+		texture->GetDesc(&desc);
+
+		// 幅と高さを返す。
+		return std::pair<UINT, UINT>{ desc.Width, desc.Height };
 	}
 }
