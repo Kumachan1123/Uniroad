@@ -1,89 +1,89 @@
-ï»¿/*
+/*
 * 	@file RehabiliScene.cpp
-* 	@brief ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹
+* 	@brief ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX
 */
 
 #include "pch.h"
 #include "RehabiliScene.h"
 #include <KumachiLib\BinaryFile\BinaryFile.h>
 /*
-* 	@brief ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
-* 	@details ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã®ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
-* 	@param sceneID ã‚·ãƒ¼ãƒ³ID
-* 	@return ãªã—
+* 	@brief ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+* 	@details ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX‚ÌƒRƒ“ƒXƒgƒ‰ƒNƒ^
+* 	@param sceneID ƒV[ƒ“ID
+* 	@return ‚È‚µ
 */
 RehabiliScene::RehabiliScene(IScene::SceneID sceneID)
-	: m_pTPCamera(nullptr) // ã‚«ãƒ¡ãƒ©ã¸ã®ãƒã‚¤ãƒ³ã‚¿
-	, m_view() // ãƒ“ãƒ¥ãƒ¼è¡Œåˆ—
-	, m_projection() // å°„å½±è¡Œåˆ—
-	, m_isChangeScene(false) // ã‚·ãƒ¼ãƒ³å¤‰æ›´ãƒ•ãƒ©ã‚°
-	, m_nextSceneID(sceneID) // æ¬¡ã®ã‚·ãƒ¼ãƒ³ID
-	, m_time(0.0f) // æ™‚é–“
+	: m_pTPCamera(nullptr) // ƒJƒƒ‰‚Ö‚Ìƒ|ƒCƒ“ƒ^
+	, m_view() // ƒrƒ…[s—ñ
+	, m_projection() // Ë‰es—ñ
+	, m_isChangeScene(false) // ƒV[ƒ“•ÏXƒtƒ‰ƒO
+	, m_nextSceneID(sceneID) // Ÿ‚ÌƒV[ƒ“ID
+	, m_time(0.0f) // ŠÔ
 {}
 /*
-* 	@brief ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
-* 	@details ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã®ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
-* 	@param ãªã—
-* 	@return ãªã—
+* 	@brief ƒfƒXƒgƒ‰ƒNƒ^
+* 	@details ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX‚ÌƒfƒXƒgƒ‰ƒNƒ^
+* 	@param ‚È‚µ
+* 	@return ‚È‚µ
 */
 RehabiliScene::~RehabiliScene()
 {}
 /*
-* 	@brief åˆæœŸåŒ–
-* 	@details ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã®åˆæœŸåŒ–ã‚’è¡Œã†
-* 	@param ãªã—
-* 	@return ãªã—
+* 	@brief ‰Šú‰»
+* 	@details ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX‚Ì‰Šú‰»‚ğs‚¤
+* 	@param ‚È‚µ
+* 	@return ‚È‚µ
 */
 void RehabiliScene::Initialize()
 {
 	using namespace DirectX;
 	using namespace DirectX::SimpleMath;
-	// å…±é€šãƒªã‚½ãƒ¼ã‚¹ã‚’ä¿å­˜ã™ã‚‹ã€‚
-	// ä»¥é™ã®ãƒ†ã‚¯ã‚¹ãƒãƒ£å–å¾—ã‚„ãƒ‡ãƒã‚¤ã‚¹å‚ç…§ã¯ã“ã®ãƒã‚¤ãƒ³ã‚¿çµŒç”±ã§çµ±ä¸€ã™ã‚‹ã€‚
+	// ‹¤’ÊƒŠƒ\[ƒX‚ğ•Û‘¶‚·‚éB
+	// ˆÈ~‚ÌƒeƒNƒXƒ`ƒƒæ“¾‚âƒfƒoƒCƒXQÆ‚Í‚±‚Ìƒ|ƒCƒ“ƒ^Œo—R‚Å“ˆê‚·‚éB
 	const auto device = MyResources::Get().GetDeviceResources()->GetD3DDevice();
 	m_pEffectFactory = std::make_unique<DirectX::EffectFactory>(device);
-	// ã‚«ãƒ¡ãƒ©ã‚’ç”Ÿæˆã—ã¦ã€ãƒ“ãƒ¥ãƒ¼ãƒ»å°„å½±ã®æº–å‚™ã‚’å®Œäº†ã•ã›ã‚‹ã€‚
+	// ƒJƒƒ‰‚ğ¶¬‚µ‚ÄAƒrƒ…[EË‰e‚Ì€”õ‚ğŠ®—¹‚³‚¹‚éB
 	CreateCamera();
-	// SDKãƒ¡ãƒƒã‚·ãƒ¥ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹
-	CreateSDKMesh(L"Coke");	//// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹
+	// SDKƒƒbƒVƒ…‚ğƒ[ƒh‚·‚é
+	CreateSDKMesh(L"Coke");	//// ƒvƒŒƒCƒ„[‚ğ¶¬‚·‚é
 	//m_pPlayer2D = std::make_unique<Player2D>();
-	//// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆæœŸä½ç½®ã‚’ãƒãƒƒãƒ—ã‚¿ã‚¤ãƒ«ã®è¡Œãƒ»åˆ—ã‹ã‚‰è¨­å®šã™ã‚‹
+	//// ƒvƒŒƒCƒ„[‚Ì‰ŠúˆÊ’u‚ğƒ}ƒbƒvƒ^ƒCƒ‹‚ÌsE—ñ‚©‚çİ’è‚·‚é
 	//m_pPlayer2D->SetMapTilePosition(3, 5);
 
 
 }
 /*
-* 	@brief æ›´æ–°
-* 	@details ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã®æ›´æ–°ã‚’è¡Œã†
-* 	@param elapsedTime çµŒéæ™‚é–“
-* 	@return ãªã—
+* 	@brief XV
+* 	@details ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX‚ÌXV‚ğs‚¤
+* 	@param elapsedTime Œo‰ßŠÔ
+* 	@return ‚È‚µ
 */
 void RehabiliScene::Update(float elapsedTime)
 {
 
-	// æ¬¡ã®è½ä¸‹ãƒšã‚¢ç”Ÿæˆç”¨ã‚¿ã‚¤ãƒãƒ¼ã‚’é€²ã‚ã‚‹ã€‚
+	// Ÿ‚Ì—‰ºƒyƒA¶¬—pƒ^ƒCƒ}[‚ği‚ß‚éB
 	m_time += elapsedTime;
 
 
-	// ã‚«ãƒ¡ãƒ©æ›´æ–°ï¼ˆã‚²ãƒ¼ãƒ ãƒ­ã‚¸ãƒƒã‚¯ã¨ã¯ç‹¬ç«‹ï¼‰ã€‚
+	// ƒJƒƒ‰XViƒQ[ƒ€ƒƒWƒbƒN‚Æ‚Í“Æ—§jB
 	m_pTPCamera->SetTime(m_time);
 	m_pTPCamera->Update();
 	m_debugCamera->Update(MyResources::Get().GetInputManager());
 	m_view = m_debugCamera->GetViewMatrix();
 
-	// ã‚·ãƒ¼ãƒ³é·ç§»å…¥åŠ›ã€‚
+	// ƒV[ƒ“‘JˆÚ“ü—ÍB
 	auto keyState = MyResources::Get().GetInputManager()->GetKeyboardState();
 	if (keyState.Enter)m_isChangeScene = true;
 
-	//// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æ›´æ–°
+	//// ƒvƒŒƒCƒ„[XV
 	//m_pPlayer2D->Update(elapsedTime);
 
 }
 /*
-* 	@brief æç”»
-* 	@details ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã®æç”»ã‚’è¡Œã†
-* 	@param ãªã—
-* 	@return ãªã—
+* 	@brief •`‰æ
+* 	@details ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX‚Ì•`‰æ‚ğs‚¤
+* 	@param ‚È‚µ
+* 	@return ‚È‚µ
 */
 void RehabiliScene::Render()
 {
@@ -112,61 +112,61 @@ void RehabiliScene::Render()
 }
 
 /*
-* 	@brief çµ‚äº†
-* 	@details ã‚²ãƒ¼ãƒ ã¥ãã‚Šã®ãƒªãƒãƒ“ãƒªç”¨ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹ã®çµ‚äº†å‡¦ç†ã‚’è¡Œã†
-* 	@param ãªã—
-* 	@return ãªã—
+* 	@brief I—¹
+* 	@details ƒQ[ƒ€‚Ã‚­‚è‚ÌƒŠƒnƒrƒŠ—pƒV[ƒ“ƒNƒ‰ƒX‚ÌI—¹ˆ—‚ğs‚¤
+* 	@param ‚È‚µ
+* 	@return ‚È‚µ
 */
 void RehabiliScene::Finalize()
 {}
 /*
-* 	@brief ã‚·ãƒ¼ãƒ³å¤‰æ›´
-* 	@details ã‚·ãƒ¼ãƒ³å¤‰æ›´ã®æœ‰ç„¡ã‚’å–å¾—ã™ã‚‹
-* 	@param ãªã—
-* 	@return ã‚·ãƒ¼ãƒ³ID
+* 	@brief ƒV[ƒ“•ÏX
+* 	@details ƒV[ƒ“•ÏX‚Ì—L–³‚ğæ“¾‚·‚é
+* 	@param ‚È‚µ
+* 	@return ƒV[ƒ“ID
 */
 IScene::SceneID RehabiliScene::GetNextSceneID() const
 {
-	// ã‚·ãƒ¼ãƒ³å¤‰æ›´ãŒãªã„ãªã‚‰ã™ãæˆ»ã‚‹
-	if (!m_isChangeScene)return IScene::SceneID::NONE;
-	// ã‚¹ãƒ†ãƒ¼ã‚¸ã‚»ãƒ¬ã‚¯ãƒˆã¸
-	return IScene::SceneID::NONE;
+	// ƒV[ƒ“•ÏX‚ª‚È‚¢‚È‚ç‚·‚®–ß‚é
+	if (!m_isChangeScene)return IScene::SceneID::None;
+	// ƒXƒe[ƒWƒZƒŒƒNƒg‚Ö
+	return IScene::SceneID::None;
 }
 /*
-* 	@brief ã‚«ãƒ¡ãƒ©ã«é–¢ã™ã‚‹è¨­å®šã‚’ã™ã‚‹
-* 	@details ã‚«ãƒ¡ãƒ©ã®ä½œæˆã¨è¨­å®šã‚’è¡Œã†
-* 	@param ãªã—
-* 	@return ãªã—
+* 	@brief ƒJƒƒ‰‚ÉŠÖ‚·‚éİ’è‚ğ‚·‚é
+* 	@details ƒJƒƒ‰‚Ìì¬‚Æİ’è‚ğs‚¤
+* 	@param ‚È‚µ
+* 	@return ‚È‚µ
 */
 void RehabiliScene::CreateCamera()
 {
-	// DirectXã®åå‰ç©ºé–“ã®ä½¿ç”¨
+	// DirectX‚Ì–¼‘O‹óŠÔ‚Ìg—p
 	using namespace DirectX;
-	// SimpleMathã®åå‰ç©ºé–“ã®ä½¿ç”¨
+	// SimpleMath‚Ì–¼‘O‹óŠÔ‚Ìg—p
 	using namespace DirectX::SimpleMath;
-	// å‡ºåŠ›ã‚µã‚¤ã‚ºã‚’å–å¾—ã™ã‚‹
+	// o—ÍƒTƒCƒY‚ğæ“¾‚·‚é
 	RECT rect = MyResources::Get().GetDeviceResources()->GetOutputSize();
-	// å›ºå®šã‚«ãƒ¡ãƒ©ã‚’ä½œæˆã™ã‚‹
+	// ŒÅ’èƒJƒƒ‰‚ğì¬‚·‚é
 	m_pTPCamera = std::make_unique<TPCamera>();
-	// å›ºå®šã‚«ãƒ¡ãƒ©ã‚’åˆæœŸåŒ–ã™ã‚‹
+	// ŒÅ’èƒJƒƒ‰‚ğ‰Šú‰»‚·‚é
 	m_pTPCamera->Initialize((int)(rect.right), rect.bottom);
-	// ãƒ‡ãƒãƒƒã‚°ã‚«ãƒ¡ãƒ©ã‚’ä½œæˆã™ã‚‹
+	// ƒfƒoƒbƒOƒJƒƒ‰‚ğì¬‚·‚é
 	m_debugCamera = std::make_unique<mylib::DebugCamera>();
-	// ãƒ‡ãƒãƒƒã‚°ã‚«ãƒ¡ãƒ©ã‚’åˆæœŸåŒ–ã™ã‚‹
+	// ƒfƒoƒbƒOƒJƒƒ‰‚ğ‰Šú‰»‚·‚é
 	m_debugCamera->Initialize(rect.right, rect.bottom);
-	// å°„å½±è¡Œåˆ—ã‚’ä½œæˆã™ã‚‹
+	// Ë‰es—ñ‚ğì¬‚·‚é
 	m_projection = SimpleMath::Matrix::CreatePerspectiveFieldOfView(
-		XMConvertToRadians(FOV),// è¦–é‡è§’
-		static_cast<float>(rect.right) / static_cast<float>(rect.bottom),// ã‚¢ã‚¹ãƒšã‚¯ãƒˆæ¯”
-		0.1f, 10000.0f);// ãƒ‹ã‚¢ã‚¯ãƒªãƒƒãƒ—è·é›¢ã€ãƒ•ã‚¡ãƒ¼ã‚¯ãƒªãƒƒãƒ—è·é›¢
-	// ã‚«ãƒ¡ãƒ©ã«å°„å½±è¡Œåˆ—ã‚’ã‚»ãƒƒãƒˆ
+		XMConvertToRadians(FOV),// ‹–ìŠp
+		static_cast<float>(rect.right) / static_cast<float>(rect.bottom),// ƒAƒXƒyƒNƒg”ä
+		0.1f, 10000.0f);// ƒjƒAƒNƒŠƒbƒv‹——£Aƒtƒ@[ƒNƒŠƒbƒv‹——£
+	// ƒJƒƒ‰‚ÉË‰es—ñ‚ğƒZƒbƒg
 	m_pTPCamera->SetProjectionMatrix(m_projection);
 }
 /*
-* 	@brief SDKãƒ¡ãƒƒã‚·ãƒ¥ã‚’ä½œã‚‹
-* 	@details SDKãƒ¡ãƒƒã‚·ãƒ¥ã®ä½œæˆã‚’è¡Œã†
-* 	@param name SDKãƒ¡ãƒƒã‚·ãƒ¥ã®åå‰
-* 	@return ãªã—
+* 	@brief SDKƒƒbƒVƒ…‚ğì‚é
+* 	@details SDKƒƒbƒVƒ…‚Ìì¬‚ğs‚¤
+* 	@param name SDKƒƒbƒVƒ…‚Ì–¼‘O
+* 	@return ‚È‚µ
 */
 void RehabiliScene::CreateSDKMesh(std::wstring name)
 {
@@ -176,7 +176,7 @@ void RehabiliScene::CreateSDKMesh(std::wstring name)
 	std::wstring filePath = L"Resources/SDKMeshes/" + name + L"/" + name + L".sdkmesh";
 	std::wstring folderPath = L"Resources/SDKMeshes/" + name;
 
-	// ãƒˆãƒ©ãƒ³ã‚¹ãƒ•ã‚©ãƒ¼ãƒ ãƒãƒƒãƒ•ã‚¡ã®ä½œæˆ
+	// ƒgƒ‰ƒ“ƒXƒtƒH[ƒ€ƒoƒbƒtƒ@‚Ìì¬
 	D3D11_BUFFER_DESC bufferDesc = {};
 	bufferDesc.Usage = D3D11_USAGE_DYNAMIC;
 	bufferDesc.ByteWidth = sizeof(XMFLOAT4X4) * 3;
@@ -192,21 +192,21 @@ void RehabiliScene::CreateSDKMesh(std::wstring name)
 		*m_pEffectFactory,
 		DirectX::ModelLoader_Clockwise
 	);
-	// ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ¸ˆã¿ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’èª­ã¿è¾¼ã‚€
-	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+	// ƒRƒ“ƒpƒCƒ‹Ï‚İƒVƒF[ƒ_[‚ğ“Ç‚İ‚Ş
+	// ’¸“_ƒVƒF[ƒ_[
 	KumachiLib::BinaryFile VS = KumachiLib::BinaryFile::LoadFile(L"Resources/Shaders/SDKMesh/VS_SDKMesh.cso");
-	// é ‚ç‚¹ã‚·ã‚§ãƒ¼ãƒ€ä½œæˆ
+	// ’¸“_ƒVƒF[ƒ_ì¬
 	if (FAILED(device->CreateVertexShader(VS.GetData(), VS.GetSize(), NULL, m_pVertexShader.ReleaseAndGetAddressOf())))
 	{
-		// ã‚¨ãƒ©ãƒ¼å‡¦ç†
+		// ƒGƒ‰[ˆ—
 		MessageBox(0, L"CreateVertexShader Failed.", NULL, MB_OK);
 	}
-	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
+	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_[
 	KumachiLib::BinaryFile PS = KumachiLib::BinaryFile::LoadFile(L"Resources/Shaders/SDKMesh/PS_SDKMesh.cso");
-	// ãƒ”ã‚¯ã‚»ãƒ«ã‚·ã‚§ãƒ¼ãƒ€ä½œæˆ
+	// ƒsƒNƒZƒ‹ƒVƒF[ƒ_ì¬
 	if (FAILED(device->CreatePixelShader(PS.GetData(), PS.GetSize(), NULL, m_pPixelShader.ReleaseAndGetAddressOf())))
 	{
-		// ã‚¨ãƒ©ãƒ¼å‡¦ç†
+		// ƒGƒ‰[ˆ—
 		MessageBox(0, L"CreatePixelShader Failed.", NULL, MB_OK);
 	}
 	if (m_pModel && !m_pModel->bones.empty())

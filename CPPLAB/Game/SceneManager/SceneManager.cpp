@@ -4,6 +4,7 @@
 */
 #include <pch.h>
 #include "SceneManager.h"
+#include "Game/Scenes/TitleScene/TitleScene.h"
 /*
 *	@brief コンストラクタ
 *	@details シーンマネージャクラスのコンストラクタ
@@ -13,7 +14,7 @@
 SceneManager::SceneManager()
 	: m_pCurrentScene{}// 現在のシーン
 	, m_stageNumber{ 0 }// ステージ番号
-	, m_nowSceneID{ IScene::SceneID::NONE }// 現在のシーンID
+	, m_nowSceneID{ IScene::SceneID::None }// 現在のシーンID
 {}
 /*
 *	@brief デストラクタ
@@ -31,7 +32,7 @@ SceneManager::~SceneManager() { Finalize(); }
 void SceneManager::Initialize()
 {
 	// タイトルシーンに変更
-	ChangeScene(IScene::SceneID::REHABILI);
+	ChangeScene(IScene::SceneID::Title);
 }
 /*
 *	@brief 更新する
@@ -44,7 +45,7 @@ void SceneManager::Update(float elapsedTime)
 	// 現在のシーンを更新
 	m_pCurrentScene->Update(elapsedTime);
 	// 次のシーンIDがNONEの場合はここで処理を終わる
-	if (m_pCurrentScene->GetNextSceneID() == IScene::SceneID::NONE) return;
+	if (m_pCurrentScene->GetNextSceneID() == IScene::SceneID::None) return;
 	// シーンを変更するとき
 	ChangeScene(m_pCurrentScene->GetNextSceneID());
 
@@ -102,9 +103,9 @@ void SceneManager::CreateScene(IScene::SceneID sceneID)
 	// シーンIDによって処理を分ける
 	switch (sceneID)
 	{
-		case IScene::SceneID::REHABILI:// ゲームづくりのリハビリシーン
+		case IScene::SceneID::Title:// ゲームづくりのリハビリシーン
 			// ゲームづくりのリハビリシーンを作成
-			m_pCurrentScene = std::make_unique<RehabiliScene>(sceneID);
+			m_pCurrentScene = std::make_unique<TitleScene>(sceneID);
 			// 処理を抜ける
 			break;
 		default:

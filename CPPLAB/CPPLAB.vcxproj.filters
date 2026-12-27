@@ -87,6 +87,7 @@
     <ClInclude Include="Game\MyResources\MyResources.h" />
     <ClInclude Include="Game\Player2D\PlayerDirection.h" />
     <ClInclude Include="Game\GameObject\IGameObject.h" />
+    <ClInclude Include="Game\Scenes\TitleScene\TitleScene.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp" />
@@ -133,6 +134,7 @@
     <ClCompile Include="KumachiLib\BillboardSprite\BillboardSprite.cpp" />
     <ClCompile Include="Game\Player2D\Player2D.cpp" />
     <ClCompile Include="Game\MyResources\MyResources.cpp" />
+    <ClCompile Include="Game\Scenes\TitleScene\TitleScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />

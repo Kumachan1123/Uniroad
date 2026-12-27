@@ -14,8 +14,8 @@ public:
 	// シーンID
 	enum class SceneID : unsigned int
 	{
-		NONE,// なし
-		REHABILI,// ゲームづくりのリハビリ
+		None,// なし
+		Title,// タイトルシーン
 	};
 public:
 	// publicメンバ関数
